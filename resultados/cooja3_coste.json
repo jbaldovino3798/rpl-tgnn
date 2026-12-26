@@ -1,0 +1,36 @@
+{
+ "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+ "torch": "2.3.1+cpu",
+ "hilos": 1,
+ "repeticiones": 300,
+ "tgnnr": {
+  "parametros": 101482,
+  "archivo_kb": 413.6,
+  "comite_kb": 1655,
+  "ms_p50_p95": {
+   "40": [
+    5.59,
+    5.77
+   ],
+   "120": [
+    6.29,
+    6.78
+   ]
+  }
+ },
+ "tgcn_gemelo": {
+  "parametros": 25034,
+  "archivo_kb": 103.1,
+  "comite_kb": 412,
+  "ms_p50_p95": {
+   "40": [
+    11.57,
+    11.94
+   ],
+   "120": [
+    11.78,
+    12.17
+   ]
+  }
+ }
+}
