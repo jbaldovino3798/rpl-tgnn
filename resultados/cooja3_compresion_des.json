@@ -1,0 +1,873 @@
+{
+ "modelos": {
+  "maestro|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9274877823423655,
+    "desconocidos": 0.9349925164167145,
+    "cambio_des": 0.8676374313239503,
+    "macro_f1": 0.8800270694286775,
+    "atacante": 0.8256678091571814,
+    "atacante_des": 0.7715491305655411
+   },
+   "parametros": 101482,
+   "bytes": 1623712,
+   "exceso": -0.02,
+   "cumple": true
+  },
+  "maestro|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9235299830949275,
+    "desconocidos": 0.9284921819134283,
+    "cambio_des": 0.8536766092041334,
+    "macro_f1": 0.8666005585398411,
+    "atacante": 0.7925344540737251,
+    "atacante_des": 0.7409563964082786
+   },
+   "parametros": 101482,
+   "bytes": 405928,
+   "exceso": 0.003133355083456274,
+   "cumple": false
+  },
+  "c32_2_dest|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9282897612377295,
+    "desconocidos": 0.9519079743022854,
+    "cambio_des": 0.8847624165406667,
+    "macro_f1": 0.8772744929373062,
+    "atacante": 0.8037201533987619,
+    "atacante_des": 0.768794945761949
+   },
+   "parametros": 26170,
+   "bytes": 418720,
+   "exceso": -0.008052344241580495,
+   "cumple": true
+  },
+  "c32_2_dest|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9221255991313116,
+    "desconocidos": 0.9391328443240222,
+    "cambio_des": 0.8745347733910565,
+    "macro_f1": 0.8736741699995805,
+    "atacante": 0.7760557904169272,
+    "atacante_des": 0.742881491064439
+   },
+   "parametros": 26170,
+   "bytes": 104680,
+   "exceso": 0.019612018740254228,
+   "cumple": false
+  },
+  "c32_2_dest|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.928625125846551,
+    "desconocidos": 0.9516727254322008,
+    "cambio_des": 0.8843132989191403,
+    "macro_f1": 0.8773049157462859,
+    "atacante": 0.8022079218004396,
+    "atacante_des": 0.7682619778430084
+   },
+   "parametros": 26170,
+   "bytes": 115248,
+   "exceso": -0.006540112643258239,
+   "cumple": true
+  },
+  "c32_2_dest|q8|una": {
+   "medidas": {
+    "conocidos": 0.9231194656687448,
+    "desconocidos": 0.9404138331892402,
+    "cambio_des": 0.8737658863813808,
+    "macro_f1": 0.8744681800094426,
+    "atacante": 0.7746521102061129,
+    "atacante_des": 0.7420951924910166
+   },
+   "parametros": 26170,
+   "bytes": 28812,
+   "exceso": 0.0210156989510685,
+   "cumple": false
+  },
+  "c32_2_dest|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9250867040778241,
+    "desconocidos": 0.9526508793233905,
+    "cambio_des": 0.8801079634385196,
+    "macro_f1": 0.8764591366419926,
+    "atacante": 0.7999117501008467,
+    "atacante_des": 0.7666986344543392
+   },
+   "parametros": 26170,
+   "bytes": 63792,
+   "exceso": -0.004243940943665286,
+   "cumple": true
+  },
+  "c32_2_dest|q4|una": {
+   "medidas": {
+    "conocidos": 0.919557871342352,
+    "desconocidos": 0.9371564876030574,
+    "cambio_des": 0.8718914028087392,
+    "macro_f1": 0.8679753455817554,
+    "atacante": 0.771497601484805,
+    "atacante_des": 0.744554918405729
+   },
+   "parametros": 26170,
+   "bytes": 15948,
+   "exceso": 0.02417020767237646,
+   "cumple": false
+  },
+  "c32_2_solo|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.927119530927243,
+    "desconocidos": 0.9401441351966408,
+    "cambio_des": 0.8656277181605349,
+    "macro_f1": 0.8795881630478533,
+    "atacante": 0.8184144028550906,
+    "atacante_des": 0.7756443981269237
+   },
+   "parametros": 26170,
+   "bytes": 418720,
+   "exceso": -0.01799028683658453,
+   "cumple": true
+  },
+  "c32_2_solo|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9262445635837363,
+    "desconocidos": 0.9392973329969588,
+    "cambio_des": 0.8582209502064008,
+    "macro_f1": 0.8690912077635695,
+    "atacante": 0.7916287104762962,
+    "atacante_des": 0.7689595670750663
+   },
+   "parametros": 26170,
+   "bytes": 104680,
+   "exceso": 0.0040390986808851725,
+   "cumple": false
+  },
+  "c32_2_solo|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.927640106003483,
+    "desconocidos": 0.9398830884566278,
+    "cambio_des": 0.8655869338822566,
+    "macro_f1": 0.8797233527165091,
+    "atacante": 0.8144171199071151,
+    "atacante_des": 0.7749150209552165
+   },
+   "parametros": 26170,
+   "bytes": 115248,
+   "exceso": -0.01794950255830628,
+   "cumple": true
+  },
+  "c32_2_solo|q8|una": {
+   "medidas": {
+    "conocidos": 0.9259813853793988,
+    "desconocidos": 0.9382382245602123,
+    "cambio_des": 0.8578311319026121,
+    "macro_f1": 0.8697992830643451,
+    "atacante": 0.7913922695961257,
+    "atacante_des": 0.7682590059823602
+   },
+   "parametros": 26170,
+   "bytes": 28812,
+   "exceso": 0.004275539561055669,
+   "cumple": false
+  },
+  "c32_2_solo|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9287784934937526,
+    "desconocidos": 0.94324263266891,
+    "cambio_des": 0.8664392201583359,
+    "macro_f1": 0.8798508217596247,
+    "atacante": 0.8043586648461298,
+    "atacante_des": 0.7704390091293003
+   },
+   "parametros": 26170,
+   "bytes": 63792,
+   "exceso": -0.008690855688948423,
+   "cumple": true
+  },
+  "c32_2_solo|q4|una": {
+   "medidas": {
+    "conocidos": 0.929607125205723,
+    "desconocidos": 0.9383843484309959,
+    "cambio_des": 0.8549370401813989,
+    "macro_f1": 0.8701909516538111,
+    "atacante": 0.7864032747148265,
+    "atacante_des": 0.7595378797839523
+   },
+   "parametros": 26170,
+   "bytes": 15948,
+   "exceso": 0.009264534442354894,
+   "cumple": false
+  },
+  "c16_2_dest|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9339391204282255,
+    "desconocidos": 0.9497416344906118,
+    "cambio_des": 0.8510142246879976,
+    "macro_f1": 0.885337257998299,
+    "atacante": 0.7949440852316625,
+    "atacante_des": 0.7525067599234804
+   },
+   "parametros": 6946,
+   "bytes": 111136,
+   "exceso": 0.000723723925518921,
+   "cumple": false
+  },
+  "c16_2_dest|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9292936702929571,
+    "desconocidos": 0.9307933765621283,
+    "cambio_des": 0.8336966532493972,
+    "macro_f1": 0.883298163633396,
+    "atacante": 0.7737944222544728,
+    "atacante_des": 0.7118178815979096
+   },
+   "parametros": 6946,
+   "bytes": 27784,
+   "exceso": 0.02973124896763149,
+   "cumple": false
+  },
+  "c16_2_dest|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9339652510347672,
+    "desconocidos": 0.9496227188924798,
+    "cambio_des": 0.8505377375277527,
+    "macro_f1": 0.885458955972348,
+    "atacante": 0.792674571589274,
+    "atacante_des": 0.7528089759893648
+   },
+   "parametros": 6946,
+   "bytes": 33328,
+   "exceso": 0.0029932375679073975,
+   "cumple": false
+  },
+  "c16_2_dest|q8|una": {
+   "medidas": {
+    "conocidos": 0.9297310470393751,
+    "desconocidos": 0.9301712482557638,
+    "cambio_des": 0.832617435902938,
+    "macro_f1": 0.883263404084753,
+    "atacante": 0.7708741321090623,
+    "atacante_des": 0.7097330766969552
+   },
+   "parametros": 6946,
+   "bytes": 8332,
+   "exceso": 0.03181605386858591,
+   "cumple": false
+  },
+  "c16_2_dest|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9316005848671295,
+    "desconocidos": 0.9491813628029602,
+    "cambio_des": 0.8484988533575751,
+    "macro_f1": 0.8851932975737187,
+    "atacante": 0.78606934348743,
+    "atacante_des": 0.7556545824972598
+   },
+   "parametros": 6946,
+   "bytes": 19888,
+   "exceso": 0.00959846566975145,
+   "cumple": false
+  },
+  "c16_2_dest|q4|una": {
+   "medidas": {
+    "conocidos": 0.9225871635137235,
+    "desconocidos": 0.9314999199213222,
+    "cambio_des": 0.8306516361994367,
+    "macro_f1": 0.8738080815473783,
+    "atacante": 0.7596042118965278,
+    "atacante_des": 0.7108387282034472
+   },
+   "parametros": 6946,
+   "bytes": 4972,
+   "exceso": 0.036063597260653585,
+   "cumple": false
+  },
+  "c16_2_solo|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9308653324373404,
+    "desconocidos": 0.9243509357353539,
+    "cambio_des": 0.8443229994942618,
+    "macro_f1": 0.8807068947025312,
+    "atacante": 0.7947417224515247,
+    "atacante_des": 0.7602598402141361
+   },
+   "parametros": 6946,
+   "bytes": 111136,
+   "exceso": 0.0033144318296885085,
+   "cumple": false
+  },
+  "c16_2_solo|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9274435571104834,
+    "desconocidos": 0.9105643671869526,
+    "cambio_des": 0.8377039121317683,
+    "macro_f1": 0.8796827881568374,
+    "atacante": 0.7555123016063743,
+    "atacante_des": 0.7094687967779787
+   },
+   "parametros": 6946,
+   "bytes": 27784,
+   "exceso": 0.04015550755080713,
+   "cumple": false
+  },
+  "c16_2_solo|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9308083599927088,
+    "desconocidos": 0.9244082943213552,
+    "cambio_des": 0.8438674800793644,
+    "macro_f1": 0.880717681095625,
+    "atacante": 0.7938276427640465,
+    "atacante_des": 0.7594059116689386
+   },
+   "parametros": 6946,
+   "bytes": 33328,
+   "exceso": 0.003769951244585918,
+   "cumple": false
+  },
+  "c16_2_solo|q8|una": {
+   "medidas": {
+    "conocidos": 0.927411263121199,
+    "desconocidos": 0.9105692038909513,
+    "cambio_des": 0.8372901770391432,
+    "macro_f1": 0.8785844255857911,
+    "atacante": 0.7556178304765131,
+    "atacante_des": 0.7081214829718188
+   },
+   "parametros": 6946,
+   "bytes": 8332,
+   "exceso": 0.04004997868066831,
+   "cumple": false
+  },
+  "c16_2_solo|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9318334526344039,
+    "desconocidos": 0.9304912093539748,
+    "cambio_des": 0.8498305290523482,
+    "macro_f1": 0.8794111010245458,
+    "atacante": 0.7840215570402664,
+    "atacante_des": 0.7634809688445319
+   },
+   "parametros": 6946,
+   "bytes": 19888,
+   "exceso": 0.011646252116914974,
+   "cumple": false
+  },
+  "c16_2_solo|q4|una": {
+   "medidas": {
+    "conocidos": 0.9225658003145898,
+    "desconocidos": 0.9200261358185375,
+    "cambio_des": 0.8376607919323438,
+    "macro_f1": 0.8727976126890113,
+    "atacante": 0.7454742289209364,
+    "atacante_des": 0.7055319050759759
+   },
+   "parametros": 6946,
+   "bytes": 4972,
+   "exceso": 0.05019358023624501,
+   "cumple": false
+  },
+  "c16_1_dest|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9352854599642824,
+    "desconocidos": 0.9458373341934548,
+    "cambio_des": 0.8455413966141919,
+    "macro_f1": 0.8845069694119473,
+    "atacante": 0.7583083105675608,
+    "atacante_des": 0.7474569553766939
+   },
+   "parametros": 4306,
+   "bytes": 68896,
+   "exceso": 0.03735949858962065,
+   "cumple": false
+  },
+  "c16_1_dest|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9242440937329239,
+    "desconocidos": 0.9361576777223446,
+    "cambio_des": 0.8470388594834599,
+    "macro_f1": 0.8738886510823809,
+    "atacante": 0.7366074293138074,
+    "atacante_des": 0.7144173434599396
+   },
+   "parametros": 4306,
+   "bytes": 17224,
+   "exceso": 0.059060379843374006,
+   "cumple": false
+  },
+  "c16_1_dest|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9357228899736938,
+    "desconocidos": 0.9461689798845598,
+    "cambio_des": 0.8446748148867993,
+    "macro_f1": 0.8847853259512981,
+    "atacante": 0.7576292816087344,
+    "atacante_des": 0.7454815872505807
+   },
+   "parametros": 4306,
+   "bytes": 20980,
+   "exceso": 0.03803852754844697,
+   "cumple": false
+  },
+  "c16_1_dest|q8|una": {
+   "medidas": {
+    "conocidos": 0.9258558592182324,
+    "desconocidos": 0.9364952969602764,
+    "cambio_des": 0.8459192214627914,
+    "macro_f1": 0.87620008955393,
+    "atacante": 0.736832222182197,
+    "atacante_des": 0.7130803180816914
+   },
+   "parametros": 4306,
+   "bytes": 5245,
+   "exceso": 0.058835586974984394,
+   "cumple": false
+  },
+  "c16_1_dest|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.931356674399054,
+    "desconocidos": 0.9391267833757208,
+    "cambio_des": 0.837942407986527,
+    "macro_f1": 0.8541532597291632,
+    "atacante": 0.760579180850502,
+    "atacante_des": 0.7427292910345983
+   },
+   "parametros": 4306,
+   "bytes": 12660,
+   "exceso": 0.03508862830667939,
+   "cumple": false
+  },
+  "c16_1_dest|q4|una": {
+   "medidas": {
+    "conocidos": 0.9090567478524163,
+    "desconocidos": 0.9233104642045631,
+    "cambio_des": 0.8312568591679448,
+    "macro_f1": 0.8448097061926385,
+    "atacante": 0.7360534421319161,
+    "atacante_des": 0.7045731129435249
+   },
+   "parametros": 4306,
+   "bytes": 3165,
+   "exceso": 0.059614367025265264,
+   "cumple": false
+  },
+  "c16_1_solo|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9361274999593688,
+    "desconocidos": 0.9424329888845544,
+    "cambio_des": 0.8490669758413483,
+    "macro_f1": 0.8834532683911337,
+    "atacante": 0.763835436695661,
+    "atacante_des": 0.7564437377528315
+   },
+   "parametros": 4306,
+   "bytes": 68896,
+   "exceso": 0.0318323724615204,
+   "cumple": false
+  },
+  "c16_1_solo|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9365514456887805,
+    "desconocidos": 0.9431108069856913,
+    "cambio_des": 0.8286435237533625,
+    "macro_f1": 0.8882642647342337,
+    "atacante": 0.74763275456816,
+    "atacante_des": 0.7247747336446088
+   },
+   "parametros": 4306,
+   "bytes": 17224,
+   "exceso": 0.04803505458902138,
+   "cumple": false
+  },
+  "c16_1_solo|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9364037939094302,
+    "desconocidos": 0.9426485433258406,
+    "cambio_des": 0.8484564232563397,
+    "macro_f1": 0.8847635492073895,
+    "atacante": 0.7643889043412819,
+    "atacante_des": 0.7563650924639298
+   },
+   "parametros": 4306,
+   "bytes": 20980,
+   "exceso": 0.03127890481589948,
+   "cumple": false
+  },
+  "c16_1_solo|q8|una": {
+   "medidas": {
+    "conocidos": 0.9364727023238096,
+    "desconocidos": 0.9434159238088264,
+    "cambio_des": 0.8279005276486284,
+    "macro_f1": 0.8874501250339444,
+    "atacante": 0.7459944785517392,
+    "atacante_des": 0.7233017716226235
+   },
+   "parametros": 4306,
+   "bytes": 5245,
+   "exceso": 0.04967333060544224,
+   "cumple": false
+  },
+  "c16_1_solo|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9372157260100136,
+    "desconocidos": 0.9431883601632354,
+    "cambio_des": 0.8437992207651392,
+    "macro_f1": 0.8865307622132996,
+    "atacante": 0.767808721076176,
+    "atacante_des": 0.7558502588632603
+   },
+   "parametros": 4306,
+   "bytes": 12660,
+   "exceso": 0.027859088081005373,
+   "cumple": false
+  },
+  "c16_1_solo|q4|una": {
+   "medidas": {
+    "conocidos": 0.9321478465139622,
+    "desconocidos": 0.9396165605800494,
+    "cambio_des": 0.821934875086521,
+    "macro_f1": 0.879634453161318,
+    "atacante": 0.7440896058644648,
+    "atacante_des": 0.7266890487149393
+   },
+   "parametros": 4306,
+   "bytes": 3165,
+   "exceso": 0.05157820329271659,
+   "cumple": false
+  },
+  "c8_2_dest|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.937076073797675,
+    "desconocidos": 0.9613739173974468,
+    "cambio_des": 0.8333726175287692,
+    "macro_f1": 0.8848814982674582,
+    "atacante": 0.7820705933877499,
+    "atacante_des": 0.7656417311366092
+   },
+   "parametros": 1942,
+   "bytes": 31072,
+   "exceso": 0.014264813795181092,
+   "cumple": false
+  },
+  "c8_2_dest|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9350043211509533,
+    "desconocidos": 0.952295542330959,
+    "cambio_des": 0.8109814749425365,
+    "macro_f1": 0.8840450882088553,
+    "atacante": 0.7414013982437451,
+    "atacante_des": 0.7354990743422458
+   },
+   "parametros": 1942,
+   "bytes": 7768,
+   "exceso": 0.05426641091343634,
+   "cumple": false
+  },
+  "c8_2_dest|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9370110490237387,
+    "desconocidos": 0.9619834875880049,
+    "cambio_des": 0.8330118601628882,
+    "macro_f1": 0.8853485387869694,
+    "atacante": 0.7861715375662464,
+    "atacante_des": 0.7652399079461385
+   },
+   "parametros": 1942,
+   "bytes": 10800,
+   "exceso": 0.01462557116106213,
+   "cumple": false
+  },
+  "c8_2_dest|q8|una": {
+   "medidas": {
+    "conocidos": 0.9349663284137811,
+    "desconocidos": 0.9517919598579876,
+    "cambio_des": 0.8105797127412928,
+    "macro_f1": 0.884119210204112,
+    "atacante": 0.7409511173854865,
+    "atacante_des": 0.7342769971815608
+   },
+   "parametros": 1942,
+   "bytes": 2700,
+   "exceso": 0.05471669177169494,
+   "cumple": false
+  },
+  "c8_2_dest|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9321532037819596,
+    "desconocidos": 0.9573244449486018,
+    "cambio_des": 0.8260786000618892,
+    "macro_f1": 0.7804522138937935,
+    "atacante": 0.7648300810664952,
+    "atacante_des": 0.7597365971022206
+   },
+   "parametros": 1942,
+   "bytes": 7152,
+   "exceso": 0.06957485553488399,
+   "cumple": false
+  },
+  "c8_2_dest|q4|una": {
+   "medidas": {
+    "conocidos": 0.9236346149077655,
+    "desconocidos": 0.9478046472712433,
+    "cambio_des": 0.8082004909923579,
+    "macro_f1": 0.8500211723126722,
+    "atacante": 0.719376542354068,
+    "atacante_des": 0.7210918035713144
+   },
+   "parametros": 1942,
+   "bytes": 1788,
+   "exceso": 0.0762912668031134,
+   "cumple": false
+  },
+  "c8_2_solo|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9303840140676378,
+    "desconocidos": 0.9407301186453862,
+    "cambio_des": 0.8465066774686267,
+    "macro_f1": 0.88364527062769,
+    "atacante": 0.7737106725892277,
+    "atacante_des": 0.7675762586935506
+   },
+   "parametros": 1942,
+   "bytes": 31072,
+   "exceso": 0.021957136567953756,
+   "cumple": false
+  },
+  "c8_2_solo|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9251905471502364,
+    "desconocidos": 0.9271779975204828,
+    "cambio_des": 0.831080405047059,
+    "macro_f1": 0.8814182319076658,
+    "atacante": 0.7349332258846983,
+    "atacante_des": 0.7300335198061265
+   },
+   "parametros": 1942,
+   "bytes": 7768,
+   "exceso": 0.06073458327248307,
+   "cumple": false
+  },
+  "c8_2_solo|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9306422069188733,
+    "desconocidos": 0.9406722841529611,
+    "cambio_des": 0.8465583707191174,
+    "macro_f1": 0.8838229776926834,
+    "atacante": 0.7760605984265032,
+    "atacante_des": 0.7658820474724091
+   },
+   "parametros": 1942,
+   "bytes": 10800,
+   "exceso": 0.0196072107306782,
+   "cumple": false
+  },
+  "c8_2_solo|q8|una": {
+   "medidas": {
+    "conocidos": 0.9252124649318987,
+    "desconocidos": 0.9278550920228235,
+    "cambio_des": 0.8321173443168632,
+    "macro_f1": 0.8820815138686867,
+    "atacante": 0.7347929336313714,
+    "atacante_des": 0.7260290608852484
+   },
+   "parametros": 1942,
+   "bytes": 2700,
+   "exceso": 0.060874875525809974,
+   "cumple": false
+  },
+  "c8_2_solo|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9296666085369232,
+    "desconocidos": 0.9474742618234515,
+    "cambio_des": 0.8451748067980854,
+    "macro_f1": 0.8821513822142055,
+    "atacante": 0.765218947686374,
+    "atacante_des": 0.7572875757293367
+   },
+   "parametros": 1942,
+   "bytes": 7152,
+   "exceso": 0.030448861470807415,
+   "cumple": false
+  },
+  "c8_2_solo|q4|una": {
+   "medidas": {
+    "conocidos": 0.9206270375293355,
+    "desconocidos": 0.9115480012726269,
+    "cambio_des": 0.809309351916672,
+    "macro_f1": 0.8127633870619421,
+    "atacante": 0.7019161255116855,
+    "atacante_des": 0.7022400770851434
+   },
+   "parametros": 1942,
+   "bytes": 1788,
+   "exceso": 0.09375168364549594,
+   "cumple": false
+  },
+  "c8_1_dest|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9363139864197731,
+    "desconocidos": 0.9699450512764082,
+    "cambio_des": 0.8510950888016433,
+    "macro_f1": 0.8864097972216585,
+    "atacante": 0.7526145596939928,
+    "atacante_des": 0.7691938562177734
+   },
+   "parametros": 1262,
+   "bytes": 20192,
+   "exceso": 0.043053249463188586,
+   "cumple": false
+  },
+  "c8_1_dest|fp32|una": {
+   "medidas": {
+    "conocidos": 0.9273537845645248,
+    "desconocidos": 0.9515810099977426,
+    "cambio_des": 0.8400606748746867,
+    "macro_f1": 0.8813080432823783,
+    "atacante": 0.720553955092818,
+    "atacante_des": 0.7370341944734904
+   },
+   "parametros": 1262,
+   "bytes": 5048,
+   "exceso": 0.07511385406436336,
+   "cumple": false
+  },
+  "c8_1_dest|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.936907004346053,
+    "desconocidos": 0.970234837869162,
+    "cambio_des": 0.8512420679271814,
+    "macro_f1": 0.8870192516408532,
+    "atacante": 0.753297854792106,
+    "atacante_des": 0.7694975466846459
+   },
+   "parametros": 1262,
+   "bytes": 7156,
+   "exceso": 0.04236995436507543,
+   "cumple": false
+  },
+  "c8_1_dest|q8|una": {
+   "medidas": {
+    "conocidos": 0.9287566595947399,
+    "desconocidos": 0.9519133047871393,
+    "cambio_des": 0.8383163440281722,
+    "macro_f1": 0.8847837780881053,
+    "atacante": 0.7190197847556433,
+    "atacante_des": 0.734711123767247
+   },
+   "parametros": 1262,
+   "bytes": 1789,
+   "exceso": 0.07664802440153809,
+   "cumple": false
+  },
+  "c8_1_dest|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9330296253397857,
+    "desconocidos": 0.9636723751012203,
+    "cambio_des": 0.83607874493289,
+    "macro_f1": 0.8483795602869107,
+    "atacante": 0.7396823946067164,
+    "atacante_des": 0.752437445854966
+   },
+   "parametros": 1262,
+   "bytes": 4788,
+   "exceso": 0.055985414550465046,
+   "cumple": false
+  },
+  "c8_1_dest|q4|una": {
+   "medidas": {
+    "conocidos": 0.9157201274320055,
+    "desconocidos": 0.9368383493960963,
+    "cambio_des": 0.8212407214207644,
+    "macro_f1": 0.7193720060983255,
+    "atacante": 0.7054632863560901,
+    "atacante_des": 0.7100499643562627
+   },
+   "parametros": 1262,
+   "bytes": 1197,
+   "exceso": 0.13065506333035196,
+   "cumple": false
+  },
+  "c8_1_solo|fp32|cuatro": {
+   "medidas": {
+    "conocidos": 0.9313331983510074,
+    "desconocidos": 0.9296842426977545,
+    "cambio_des": 0.8277488024555792,
+    "macro_f1": 0.8821427817130809,
+    "atacante": 0.7596390998143534,
+    "atacante_des": 0.7442601994194037
+   },
+   "parametros": 1262,
+   "bytes": 20192,
+   "exceso": 0.03602870934282801,
+   "cumple": false
+  },
+  "c8_1_solo|fp32|una": {
+   "medidas": {
+    "conocidos": 0.922748787738233,
+    "desconocidos": 0.8999633561078819,
+    "cambio_des": 0.8268765918130043,
+    "macro_f1": 0.8759979218997418,
+    "atacante": 0.7357983429918284,
+    "atacante_des": 0.7198596260060253
+   },
+   "parametros": 1262,
+   "bytes": 5048,
+   "exceso": 0.059869466165352964,
+   "cumple": false
+  },
+  "c8_1_solo|q8|cuatro": {
+   "medidas": {
+    "conocidos": 0.9308188881874846,
+    "desconocidos": 0.9301171538192166,
+    "cambio_des": 0.8284690689865966,
+    "macro_f1": 0.883071597436545,
+    "atacante": 0.7607300691617503,
+    "atacante_des": 0.7446558668289611
+   },
+   "parametros": 1262,
+   "bytes": 7156,
+   "exceso": 0.034937739995431066,
+   "cumple": false
+  },
+  "c8_1_solo|q8|una": {
+   "medidas": {
+    "conocidos": 0.9222669741435753,
+    "desconocidos": 0.8991231919371676,
+    "cambio_des": 0.82768214318253,
+    "macro_f1": 0.8753061496411871,
+    "atacante": 0.7349977278832439,
+    "atacante_des": 0.7222738894196039
+   },
+   "parametros": 1262,
+   "bytes": 1789,
+   "exceso": 0.0606700812739375,
+   "cumple": false
+  },
+  "c8_1_solo|q4|cuatro": {
+   "medidas": {
+    "conocidos": 0.9307795386385677,
+    "desconocidos": 0.9438194247697318,
+    "cambio_des": 0.819737172867999,
+    "macro_f1": 0.8532381268951483,
+    "atacante": 0.7370392574645275,
+    "atacante_des": 0.7298859534873388
+   },
+   "parametros": 1262,
+   "bytes": 4788,
+   "exceso": 0.058628551692653935,
+   "cumple": false
+  },
+  "c8_1_solo|q4|una": {
+   "medidas": {
+    "conocidos": 0.9207293280833477,
+    "desconocidos": 0.9106869941990131,
+    "cambio_des": 0.8057366626549125,
+    "macro_f1": 0.8233769394477632,
+    "atacante": 0.692329052060175,
+    "atacante_des": 0.6606206208369256
+   },
+   "parametros": 1262,
+   "bytes": 1197,
+   "exceso": 0.10333875709700638,
+   "cumple": false
+  }
+ },
+ "elegido": "c32_2_dest|q4|cuatro"
+}

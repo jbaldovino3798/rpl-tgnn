@@ -115,33 +115,40 @@ def entrenar(d, modelo, nivel, cfg, trabajos, quitar="", epocas=40, paciencia=8,
                         a = E[k, n][c][f]; z[c].append(F.pad(a, (0, 0) * (a.dim() - 2) + (0, mx - a.shape[1])) if c != "x" else a)
                 s, t = P({c: torch.stack(v) for c, v in z.items()}); O.append((torch.softmax(s, -1), 1 - torch.softmax(t, -1)[..., 0]))
         A, B = (torch.cat(o, 1).float().cpu().numpy() for o in zip(*O)); P.entrena = True; return [(A[r, :l], B[r, :l]) for r, l in enumerate(L)]
-    t0 = time.time()
+    t0 = time.time(); act = np.arange(M)
     for ep in range(epocas):
-        o = [g_.permutation(len(q)) for g_, q in zip(rng, TR)]; n = [len(range(0, len(q) - 32, 64)) if v else 0 for q, v in zip(TR, vivo)]; T = min(max(n), pasos or 10 ** 9); IX, HA = np.zeros((T, M, 64), int), np.zeros((T, M, 64), np.float32)
-        for r in range(M):
+        o = [g_.permutation(len(q)) for g_, q in zip(rng, TR)]; n = [len(range(0, len(q) - 32, 64)) if v else 0 for q, v in zip(TR, vivo)]; T, H = min(max(n), pasos or 10 ** 9), len(act); IX, HA = np.zeros((T, H, 64), int), np.zeros((T, H, 64), np.float32); wa, da, fa, ia = wc[act], dura[act], fila[:H], torch.from_numpy(act).to(DEV)
+        for q, r in enumerate(act):
             for a in range(min(n[r], T)):
-                b = TR[r][o[r][64 * a:64 * a + 64]]; IX[a, r, :len(b)] = b; HA[a, r, :len(b)] = 1
+                b = TR[r][o[r][64 * a:64 * a + 64]]; IX[a, q, :len(b)] = b; HA[a, q, :len(b)] = 1
         IX, HA = torch.from_numpy(IX).to(DEV), real(torch.from_numpy(HA)).to(DEV)
         for a in range(T):
-            ix, ha = IX[a], HA[a]; f = ix.flatten(); s, z = P({c: g[c][f].unflatten(0, ix.shape) for c in ("x", "i", "j", "e", "hay")}); w = wc[fila, Y[ix]] * ha; L = ((F.cross_entropy(s.flatten(0, 1), Y[f], reduction="none").view(M, -1) * w).sum(1) / w.sum(1).clamp(min=1e-9) * dura).sum()
+            ix, ha = IX[a], HA[a]; f = ix.flatten(); s, z = P({c: g[c][f].unflatten(0, ix.shape) for c in ("x", "i", "j", "e", "hay")}); w = wa[fa, Y[ix]] * ha; L = ((F.cross_entropy(s.flatten(0, 1), Y[f], reduction="none").view(H, -1) * w).sum(1) / w.sum(1).clamp(min=1e-9) * da).sum()
             if lam:
-                w = wn[YN[f]].view(M, -1) * ha.repeat_interleave(N, 1); L = L + ((F.cross_entropy(z.flatten(0, 2), YN[f].flatten(), reduction="none").view(M, -1) * w).sum(1) / w.sum(1).clamp(min=1e-9) * dura).sum()
+                w = wn[YN[f]].view(H, -1) * ha.repeat_interleave(N, 1); L = L + ((F.cross_entropy(z.flatten(0, 2), YN[f].flatten(), reduction="none").view(H, -1) * w).sum(1) / w.sum(1).clamp(min=1e-9) * da).sum()
             if blando:
-                L = L + blando(s, z, ix, ha)
+                L = L + blando(s, z, ix, ha, ia)
             L.backward(); op.paso((ha.sum(1) > 0).to(ha.dtype))
         if pasos:
             return P, op
-        V = [pred("e", [p[u] for p, _ in trabajos]) for u in (0, 1)]; nv = {}
-        for r in np.where(vivo)[0]:
+        V = [pred("e", [trabajos[r][0][u] for r in act]) for u in (0, 1)]
+        for q, r in enumerate(act):
+            if not vivo[r]:
+                continue
             for u in (0, 1):
-                k = trabajos[r][0][u]; v = R.valor(d, d.ev[k], V[u][r][0]); sin[r, k] = 0 if v > mejor[r, k][0] else sin[r, k] + 1
+                k = trabajos[r][0][u]; v = R.valor(d, d.ev[k], V[u][q][0]); sin[r, k] = 0 if v > mejor[r, k][0] else sin[r, k] + 1
                 if v > mejor[r, k][0]:
-                    mejor[r, k] = (v, {c: p[r].detach().clone() for c, p in P.w.items()}, ep)
+                    mejor[r, k] = (v, {c: p[q].detach().clone() for c, p in P.w.items()}, ep)
             vivo[r] = min(sin[r, k] for k in trabajos[r][0]) < paciencia
         if voz:
             print(f"  época {ep + 1}: {time.time() - t0:.0f} s, siguen {vivo.sum()} de {M}", flush=True)
         if not vivo.any():
             break
+        if vivo.sum() <= .8 * len(act):
+            q = torch.from_numpy(np.where(vivo[act])[0]).to(DEV); act = act[vivo[act]]; op.t = op.t[q]
+            for c in P.w:
+                P.w[c] = P.w[c].detach()[q].requires_grad_(P.w[c].requires_grad); op.m[c], op.v[c] = op.m[c][q], op.v[c][q]
+    P.w = {c: p.detach()[:1].repeat(M, *[1] * (p.dim() - 1)) for c, p in P.w.items()}
     S = [{} for _ in range(M)]
     for u in (0, 1):
         ks, vs = [p[u] for p, _ in trabajos], [p[1 - u] for p, _ in trabajos]

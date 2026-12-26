@@ -67,6 +67,7 @@ def una(j):
     f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp.npz"); np.savez_compressed(tmp, **o); tmp.replace(f); return f"OK {f.relative_to(OUT)} {time.time() - t:.0f} s"
 
 
+UNA = set()
 SIN_NODO = set()
 ENSAYO = "COOJA_OTRAS" in os.environ
 MED = dict(conocidos=.03, desconocidos=.03, macro_f1=.05, atacante=.05, cambio_con=.03, cambio_des=.03)
@@ -84,7 +85,7 @@ def tabla(B=1000, un=None):
     S = [([i for i in np.unique(d.sim[d.ev[k]]) if ata(i) in R.ATT], [i for i in np.unique(d.sim[d.un[k]]) if ata(i) in UN]) for k in range(5)]; tras = [d.es[d.sim[u]] & (d.t[u] - 10 >= np.nan_to_num(d.cambio[d.sim[u]], nan=1e9)) for u in d.un]
 
     def comite(m, q, s, k):
-        L = [(sum(p) - k, np.load(f), v) for p in R.PARES if k in p for f, v in archivos(m, q, s, p)]; P, N, Pu, Nu = (np.mean([z[f"{x}{v}_{k}"] for _, z, v in L], 0) for x in ("P", "Q", "Pu", "Qu")); return dict(s=1 - P[:, 0], p=P.argmax(1), su=1 - Pu[:, 0], q=N[:, 1:] if N.shape[1] and (m, q) not in SIN_NODO else None, qu=Nu[:, 1:] if Nu.shape[1] and (m, q) not in SIN_NODO else None, otros=[] if ENSAYO else [(g, z[f"Sv{v}_{k}"], z[f"Svu{v}_{k}"]) for g, z, v in L])
+        L = [(sum(p) - k, np.load(f), v) for p in R.PARES if k in p and ((m, q) not in UNA or sum(p) - k == (k + 1) % 5) for f, v in archivos(m, q, s, p)]; P, N, Pu, Nu = (np.mean([z[f"{x}{v}_{k}"] for _, z, v in L], 0) for x in ("P", "Q", "Pu", "Qu")); return dict(s=1 - P[:, 0], p=P.argmax(1), su=1 - Pu[:, 0], q=N[:, 1:] if N.shape[1] and (m, q) not in SIN_NODO else None, qu=Nu[:, 1:] if Nu.shape[1] and (m, q) not in SIN_NODO else None, otros=[] if ENSAYO else [(g, z[f"Sv{v}_{k}"], z[f"Svu{v}_{k}"]) for g, z, v in L])
 
     def desv(k):
         r = Q.desviacion(k); return dict(r, otros=[] if ENSAYO else [(v, *(Q.desviacion(v)[x] for x in ("s", "su"))) for v in range(5) if v != k])

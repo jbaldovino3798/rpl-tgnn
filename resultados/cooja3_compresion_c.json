@@ -1,0 +1,42 @@
+{
+ "tamanos": {
+  "c32_2_dest|4": {
+   "archivo": 63792,
+   "parametros": 26170
+  },
+  "c32_2_dest|8": {
+   "archivo": 115248,
+   "parametros": 26170
+  },
+  "c32_2_dest|32": {
+   "archivo": 418720,
+   "parametros": 26170
+  },
+  "maestro|32": {
+   "archivo": 1623712,
+   "parametros": 101482
+  },
+  "c67_0_dest|4": {
+   "archivo": 62868,
+   "parametros": 27212
+  }
+ },
+ "redes": 20,
+ "ventanas": 20000,
+ "programa_por_red": 19381,
+ "pesos_por_red": 15888,
+ "ram_estatica": 29696,
+ "dif_max": 0.009669244289398193,
+ "dif_max_nodo": 0.0035664141178131104,
+ "dif_media": 1.0059513567917123e-06,
+ "mismo_nodo": 1.0,
+ "enlaces_max": 55,
+ "ms_por_red": [
+  0.8247,
+  0.8166,
+  0.8189,
+  0.8162
+ ],
+ "ms_comite": 3.2763999999999998,
+ "programa_comite": 67045
+}
